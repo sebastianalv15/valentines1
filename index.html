@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natalia 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Parisienne&family=Pinyon+Script&family=Lora:wght@400;500;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ---------- GLOBAL ---------- */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:black;
+color:white;
+overflow-x:hidden;
+font-family:'Poppins',sans-serif;
+}
+
+/* ---------- TIPOGRAFÍA ---------- */
+
+h1,.title{
+font-family:'Great Vibes',cursive;
+letter-spacing:1px;
+text-shadow:0 0 12px rgba(255,255,255,0.35);
+}
+
+.introText{
+font-family:'Parisienne',cursive;
+font-size:2.3rem;
+opacity:0;
+animation:fade 4s forwards;
+}
+
+#letter{
+font-family:'Lora',serif;
+font-size:1.25rem;
+line-height:1.9;
+color:#f5f5f5;
+}
+
+#final{
+font-family:'Pinyon Script',cursive;
+font-size:2.8rem;
+text-shadow:0 0 18px rgba(255,180,200,0.6);
+}
+
+.btn{
+font-family:'Poppins',sans-serif;
+letter-spacing:1px;
+}
+
+/* ---------- INTRO ---------- */
+
+#intro{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:black;
+transition:1.5s;
+}
+
+@keyframes fade{
+0%{opacity:0;transform:translateY(20px);}
+100%{opacity:1;transform:translateY(0);}
+}
+
+/* ---------- STARS ---------- */
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+/* ---------- SECTIONS ---------- */
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:40px;
+text-align:center;
+}
+
+.title{
+font-size:4rem;
+margin-bottom:20px;
+}
+
+/* ---------- PHOTO CARDS ---------- */
+
+.gallery{
+display:flex;
+flex-wrap:wrap;
+gap:30px;
+justify-content:center;
+margin-top:40px;
+}
+
+.card{
+width:260px;
+height:320px;
+border-radius:20px;
+overflow:hidden;
+backdrop-filter:blur(10px);
+background:rgba(255,255,255,0.08);
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+transition:0.4s;
+}
+
+.card:hover{
+transform:scale(1.08);
+}
+
+.card img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* ---------- LETTER ---------- */
+
+#letter{
+max-width:600px;
+background:rgba(255,255,255,0.1);
+padding:40px;
+border-radius:20px;
+backdrop-filter:blur(12px);
+opacity:0;
+transform:translateY(30px);
+transition:1s;
+}
+
+/* ---------- BUTTON ---------- */
+
+.btn{
+margin-top:40px;
+padding:15px 35px;
+font-size:1.2rem;
+border:none;
+border-radius:50px;
+cursor:pointer;
+background:#ff4d6d;
+color:white;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.1);
+}
+
+/* ---------- FINAL QUESTION ---------- */
+
+#final{
+margin-top:30px;
+}
+
+.choices{
+margin-top:30px;
+display:flex;
+gap:40px;
+}
+
+.noBtn{
+position:relative;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<!-- INTRO -->
+<div id="intro">
+<div class="introText">Hola mivida</div>
+<div class="introText" style="animation-delay:3s;">el 27 de abril de 2024</div>
+<div class="introText" style="animation-delay:6s;">mi vida mejoró por completo</div>
+<div class="introText" style="animation-delay:9s;">por una simple razón...</div>
+<div class="introText" style="animation-delay:12s;">Tú</div>
+
+<button class="btn" onclick="startStory()">Botoncito amoroso ✨</button>
+</div>
+
+<!-- STORY -->
+<section id="story" style="display:none;">
+<h1 class="title">Sebastián & Natalia</h1>
+
+<div class="gallery">
+<div class="card"><img src="Foto1.jpeg"></div>
+<div class="card"><img src="Foto2.jpeg"></div>
+<div class="card"><img src="Foto3.jpeg"></div>
+<div class="card"><img src="Foto4.jpeg"></div>
+</div>
+</section>
+
+<!-- LETTER -->
+<section id="letterSection" style="display:none;">
+<div id="letter">
+Nunca he estado seguro de qué cosa quiero en esta vida, hasta que
+te conocí. Desde ese momento supe que, sin importar lo que pase,
+si estoy contigo todo estará bien.
+
+Te convertiste en mi lugar favorito,
+en mi tranquilidad,
+en mi hogar.
+
+No sé qué traerá el futuro,
+pero sé que quiero descubrirlo contigo.
+</div>
+
+<button class="btn" onclick="showFinal()">A lo que vinimos 💌</button>
+</section>
+
+<!-- FINAL -->
+<section id="finalSection" style="display:none;">
+<div id="final">¿Me darías el honor de ser mi Valentine este 14 de febrero?</div>
+
+<div class="choices">
+<button class="btn" onclick="yes()">Sí 💖</button>
+<button class="btn noBtn" onmouseover="moveNo(this)">No 😳</button>
+</div>
+
+<h1 id="answer" class="title"></h1>
+</section>
+
+<audio id="music" loop>
+<source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* CIELO VIVO */
+
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let stars=[],shootingStars=[],mouseX=0,mouseY=0;
+
+for(let i=0;i<350;i++){
+stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,size:Math.random()*1.8,speed:Math.random()*0.15,alpha:Math.random(),pulse:Math.random()*0.02});
+}
+
+document.addEventListener("mousemove",e=>{
+mouseX=e.clientX/window.innerWidth-0.5;
+mouseY=e.clientY/window.innerHeight-0.5;
+});
+
+function createShootingStar(){
+shootingStars.push({x:Math.random()*canvas.width,y:-20,length:Math.random()*120+80,speed:Math.random()*10+6,opacity:1});
+}
+setInterval(()=>{if(Math.random()<0.35)createShootingStar();},1800);
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+stars.forEach(star=>{
+star.y+=star.speed;
+if(star.y>canvas.height)star.y=0;
+star.alpha+=star.pulse;
+if(star.alpha<=0||star.alpha>=1)star.pulse*=-1;
+
+let px=star.x+mouseX*25*star.size;
+let py=star.y+mouseY*25*star.size;
+
+ctx.beginPath();
+ctx.arc(px,py,star.size,0,Math.PI*2);
+ctx.fillStyle=`rgba(255,255,255,${star.alpha})`;
+ctx.shadowBlur=12;
+ctx.shadowColor="white";
+ctx.fill();
+});
+
+shootingStars.forEach((s,i)=>{
+ctx.beginPath();
+ctx.moveTo(s.x,s.y);
+ctx.lineTo(s.x-s.length,s.y+s.length);
+ctx.strokeStyle=`rgba(255,255,255,${s.opacity})`;
+ctx.lineWidth=2;
+ctx.shadowBlur=20;
+ctx.stroke();
+s.x+=s.speed;s.y+=s.speed;s.opacity-=0.02;
+if(s.opacity<=0)shootingStars.splice(i,1);
+});
+
+requestAnimationFrame(draw);
+}
+draw();
+
+/* FLOW */
+
+function startStory(){
+document.getElementById("intro").style.display="none";
+document.getElementById("story").style.display="flex";
+document.getElementById("music").play();
+setTimeout(()=>{
+document.getElementById("letterSection").style.display="flex";
+document.getElementById("letter").style.opacity=1;
+document.getElementById("letter").style.transform="translateY(0)";
+},5000);
+}
+
+function showFinal(){
+
+const finalSection = document.getElementById("finalSection");
+
+finalSection.style.display="flex";
+
+/* espera a que el navegador renderice y luego baja suavemente */
+setTimeout(()=>{
+finalSection.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+},100);
+}
+
+
+function moveNo(btn){
+btn.style.position="absolute";
+btn.style.left=Math.random()*80+"vw";
+btn.style.top=Math.random()*80+"vh";
+}
+
+function yes(){
+document.getElementById("answer").innerHTML="No esperaba otra respuesta miamor te amo";
+for(let i=0;i<120;i++){
+let heart=document.createElement("div");
+heart.innerHTML="💖";
+heart.style.position="fixed";
+heart.style.left=Math.random()*100+"vw";
+heart.style.top="-10px";
+heart.style.fontSize="24px";
+document.body.appendChild(heart);
+let fall=setInterval(()=>{
+heart.style.top=parseInt(heart.style.top)+5+"px";
+if(parseInt(heart.style.top)>window.innerHeight){heart.remove();clearInterval(fall);}
+},20);
+}
+}
+
+</script>
+
+</body>
+</html>
